@@ -59,14 +59,21 @@ class OnBoardingPage extends StatelessWidget {
                     return Row(
                       children: [
                         Container(
-                          width: 80,
+                          width: 96,
                           margin: const EdgeInsets.symmetric(horizontal: 8),
                           child: !isLastPage
                               ? TextButton(
                                   style: TextButton.styleFrom(
                                     foregroundColor: Colors.grey[800],
                                   ),
-                                  child: Text(S.current.skip),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      S.current.skip,
+                                      maxLines: 1,
+                                      softWrap: false,
+                                    ),
+                                  ),
                                   onPressed: () => _nextPage(pages.length - 1),
                                 )
                               : Container(),
@@ -89,16 +96,21 @@ class OnBoardingPage extends StatelessWidget {
                           ),
                         ),
                         Container(
-                          width: 80,
+                          width: 96,
                           margin: const EdgeInsets.symmetric(horizontal: 8),
                           child: TextButton(
                             style: TextButton.styleFrom(
                               foregroundColor: Colors.grey[800],
                             ),
-                            child: Text(
-                              !isLastPage
-                                  ? S.current.next
-                                  : S.current.onboardingStart,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                !isLastPage
+                                    ? S.current.next
+                                    : S.current.onboardingStart,
+                                maxLines: 1,
+                                softWrap: false,
+                              ),
                             ),
                             onPressed: () async {
                               if (isLastPage) {
